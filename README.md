@@ -1,74 +1,72 @@
-# PELAGOS · Derin Mavi
+<h1 align="center">PELAGOS · Derin Mavi</h1>
 
-**PELAGOS**, deniz yüzeyinden Mariana Çukuru’ndaki Challenger Derinliği’ne kadar uzanan etkileşimli bir okyanus keşfi. Sayfayı aşağı kaydırdıkça kamera suya dalar. Gün ışığı azalır, mercan resifleri yerini açık denize bırakır ve karanlıkta kendi ışığını üreten canlılar görünür.
+<p align="center">
+  <strong>Yusuf Tabak</strong> · Final Ödevi<br>
+  Etkileşimli üç boyutlu okyanus keşfi
+</p>
 
-Final projemde amacım, derinlik ile ışık arasındaki ilişkiyi ve farklı canlıların bu koşullara nasıl uyum sağladığını tek bir dalış boyunca göstermekti.
+<p align="center">
+  <a href="https://yusuftabak.com.tr/"><strong>Canlı site · yusuftabak.com.tr</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://pelagos-yusuftabak.pages.dev/">Yedek site · pelagos-yusuftabak.pages.dev</a>
+</p>
 
-**10.935 metre** · **5 derinlik bölgesi** · **59 canlı kaydı**
+---
 
-## Nasıl keşfedilir?
+## Projenin amacı
 
-1. **Dalışa başla** düğmesine bas veya sayfayı kaydır. Alttaki derinlik çizgisinden istediğin durağa geçebilirsin.
-2. **24 metrede** yeşil deniz kaplumbağasını izle. Resifteki balıklara dokunduğunda sürünün nasıl dağıldığına bak.
-3. **200 metreden sonra** ışığın azalışını takip et. **2.210 metrede** fener balığının avını nasıl çektiğini incele.
-4. **Tür atlası** üzerinden bir canlıyı Türkçe veya bilimsel adıyla ara. **Yakından incele** ekranında görüntüyü büyütebilir, hareketi durdurabilir ve bilgi kaynağına ulaşabilirsin.
-5. **Dalış günlüğü** ile karşılaştığın canlıların listesini metin dosyası olarak indirebilirsin.
+Okyanusta güneş ışığı azaldıkça canlıların dünyası nasıl değişir? Final ödevim için hazırladığım PELAGOS’ta bu soruyu, ziyaretçinin hızını kendisinin belirlediği bir dalışla anlatmak istedim.
 
-Ses başlangıçta kapalıdır. Üst menüden açabilir, hareketi durdurabilir veya arayüzü gizleyebilirsin.
+Sayfayı kaydırdıkça kamera dalgaların arasından suya giriyor. Derine indikçe renkler soluyor, yüzeyden gelen sesler uzaklaşıyor ve bazı canlıların kendi ürettiği ışık görünür hâle geliyor. Yolculuk, Mariana Çukuru’ndaki Challenger Derinliği’nde **10.935 metreye** ulaşıyor.
 
-## Nasıl çalışıyor?
+## Dalış rotası
 
-| Teknoloji | Projedeki görevi |
+**Dalışa başla** düğmesine basarak veya sayfayı aşağı kaydırarak keşfe başlayabilirsiniz. Belirli bir derinliğe geçmek için ekranın altındaki derinlik çizgisini kullanabilirsiniz.
+
+| Derinlik | Dalışta neler görebilirsiniz? |
+| ---: | --- |
+| 0 m | Dalgaların arasından suya girerken ışığın nasıl kırıldığını izleyin. |
+| 24 m | Mercan resifinde yeşil deniz kaplumbağasını takip edin. Balık sürüsüne dokunarak nasıl dağıldığını gözlemleyin. |
+| 200 m | Alacakaranlık kuşağına girerken yüzeyden gelen ışığın giderek azaldığını fark edin. |
+| 2.210 m | Derin deniz fener balığının avını çekmek için kullandığı ışıklı uzantıyı inceleyin. |
+| 10.935 m | Dalışın son durağı olan Challenger Derinliği’ne ulaşın. |
+
+**Tür atlası** beş derinlik kuşağından 59 canlı kaydını bir araya getirir. Canlıları Türkçe veya bilimsel adlarıyla arayabilir, yakından inceleyebilir ve bilgi kaynaklarına ulaşabilirsiniz. **Dalış günlüğü** ise yol boyunca karşılaştığınız canlıların listesini indirmenizi sağlar.
+
+Ses başlangıçta kapalıdır. Derinlikle birlikte değişen ortam seslerini duymak için üst menüden sesi açabilirsiniz.
+
+## Nasıl geliştirdim?
+
+Kaydırma konumunu bir derinlik değerine dönüştürdüm. Kamera hareketini, sahnedeki ışığı, ortam seslerini ve canlıların ne zaman görüneceğini bu değere bağladım. Böylece kullanıcı durduğunda dalış da duruyor, fakat dalgalar ve canlılar hareket etmeye devam ediyor.
+
+| Teknoloji | Projedeki kullanımı |
 | --- | --- |
-| HTML ve CSS | Sayfa düzeni, tür atlası ve farklı ekran boyutlarına uyum |
-| TypeScript | Kaydırma konumunu kamera hareketine, derinliğe ve canlı karşılaşmalarına bağlama |
-| Three.js ve WebGL 2 | Deniz yüzeyini, buz kütlelerini ve su altı sahnelerini gerçek zamanlı çizme |
-| GLSL | Dalga hareketi, ışığın su içinde saçılması, mercekte kırılma ve biyolüminesans |
-| Web Audio API | Derinliğe göre değişen ortam sesleri, su ve sonar efektleri |
-| Vite | Geliştirme sunucusu ve dağıtım dosyalarının oluşturulması |
+| HTML ve CSS | Farklı ekran boyutlarına uyum sağlayan arayüz, derinlik göstergesi ve tür atlası |
+| TypeScript | Dalış rotası, kamera kontrolü ve kullanıcı etkileşimleri |
+| Three.js ve WebGL 2 | Deniz yüzeyinin, buz kütlelerinin ve su altı sahnelerinin gerçek zamanlı çizimi |
+| GLSL | Dalgalar, ışığın su içinde saçılması, kırılma ve biyolüminesans efektleri |
+| Web Audio API | Derinliğe göre değişen ortam sesleri ve sonar efektleri |
+| Vite | Yerel geliştirme sunucusu ve yayın sürümünün oluşturulması |
 
-Dalış ve tür atlası aynı 3B sahneyi paylaşır. Üç yüzey canlısı çizimle gösterilir. Bazı kayıtlarda ayrıca kaynak ve lisans bilgisiyle birlikte bir arşiv görseli bulunur.
+## Yerel kurulum
 
-## Bilgisayarda çalıştırma
-
-Teslim paketini kullanıyorsan ZIP dosyasını bir klasöre çıkar ve **PELAGOS.html** dosyasını güncel bir tarayıcıda aç. Bu sürüm internet bağlantısı olmadan çalışır. Kaynak bağlantılarını ziyaret etmek için internet gerekir.
-
-GitHub’dan indirdiğin kaynak kodu çalıştırmak için Node.js 22 veya üzeri ve npm kullan. Proje klasöründe şu komutları çalıştır.
+Node.js 22 veya üzeri ve npm ile proje klasöründe aşağıdaki komutları çalıştırın.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Terminalde gösterilen yerel adresi aç. 3B sahneler için WebGL 2 ve donanım hızlandırması önerilir. WebGL 2 desteklenmediğinde daha sade bir görünüm sunulur.
+Terminalde gösterilen yerel adresi tarayıcınızda açın. Üç boyutlu sahneler için WebGL 2 destekleyen bir tarayıcı ve donanım hızlandırması önerilir.
 
-### Derleme ve kontrol
+Yayın sürümünü oluşturmak ve yerel olarak önizlemek için sırasıyla `npm run build` ve `npm run preview` komutlarını kullanın.
 
-```sh
-npm run build
-npm run preview
-```
+## Kaynak kod ve referanslar
 
-Derleme sırasında TypeScript denetlenir. Web sürümü `dist/` klasörüne, çevrimdışı sürüm ise hem proje köküne hem de `dist/` içine `PELAGOS.html` adıyla yazılır. Bu çıktılar depoya eklenmez. İsteğe bağlı olarak derlemeden sonra `npm run audit` ile yerel Chrome üzerinden Lighthouse raporları oluşturulabilir.
+- [Dalış rotası ve etkileşimler](src/main.ts) · [Kamera ve sahne yönetimi](src/polar.ts)
+- [Dalga hareketi](src/swell.ts) · [Suya giriş](src/immersion.ts) · [Su altı sahneleri](src/dive.ts)
+- [Tür atlası](src/fieldGuide.ts) · [Canlı kayıtları](src/data.ts) · [Yüzeye yakın canlılar](src/sunlit.ts)
 
-## Kod nerede?
+Rota, farklı okyanuslarda yaşayan canlıları tek bir dalışta buluşturur. Gösterilen derinlikler, her canlıyla karşılaşılan noktayı belirtir. Türlerin doğal yaşam aralıkları daha geniş olabilir. Canlıların ekrandaki boyutları incelemeyi kolaylaştırmak için ölçeklendirilmiştir.
 
-| Dosya veya klasör | İçerik |
-| --- | --- |
-| [src/main.ts](src/main.ts) | Dalış rotası, kaydırma ve kullanıcı etkileşimleri |
-| [src/polar.ts](src/polar.ts) | Kamera, çizim döngüsü ve 3B sahnelerin yönetimi |
-| [src/swell.ts](src/swell.ts) ve [src/immersion.ts](src/immersion.ts) | Dalgalar ve kameranın suya girişi |
-| [src/dive.ts](src/dive.ts) | Su altı sahneleri ve canlıların hareketleri |
-| [src/data.ts](src/data.ts) ve [src/sunlit.ts](src/sunlit.ts) | Canlı bilgileri, derinlikler ve bilimsel kaynaklar |
-| [src/fieldGuide.ts](src/fieldGuide.ts) | Tür atlası ve yakın inceleme ekranı |
-| [public/species/](public/species/) | Arşiv görselleri |
-| [scripts/](scripts/) | Çevrimdışı paketleme, test ve model hazırlama araçları |
-
-## Bilimsel kapsam ve kaynaklar
-
-Rota, farklı okyanuslardaki karşılaşmaları tek bir anlatıda birleştirir. Metreler, canlıların bu rotada görüldüğü derinlikleri gösterir. Bir türün yaşayabileceği derinlik aralığı daha geniş olabilir. Canlıların büyüklükleri ve duraklar arasındaki mesafeler ekranda incelemeyi kolaylaştırmak için ölçeklendirilmiştir.
-
-Kaydırarak keşif fikrinde [The Deep Sea](https://neal.fun/deep-sea/), sahne geçişlerinde [Igloo](https://www.igloo.inc/) ilham verdi. Bilimsel referanslar, arşiv görsellerinin sahipleri ve kullanım koşulları [KAYNAKLAR.md](KAYNAKLAR.md) dosyasında yer alır. Three.js ve yazı tipi lisansları derlenen sürüme eklenir.
-
-**Hazırlayan** · Yusuf Tabak
-
+Kaydırarak keşif fikrinde [The Deep Sea](https://neal.fun/deep-sea/) ve sahne geçişlerinde [Igloo](https://www.igloo.inc/) projelerinden esinlendim. Bilimsel referansları, görsellerin sahiplerini ve lisans bilgilerini [Kaynaklar](KAYNAKLAR.md) dosyasında derledim.
