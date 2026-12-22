@@ -1,0 +1,39 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Yerel ayarlar ve gizli bilgiler
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+.vscode/
+.idea/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ölçümler, geçici görüntüler ve eski çalışma dizinleri
+/.qa/
+/.taste-skill/
+/raporlar/
+/YANKI/
+__pycache__/
+*.py[cod]
+/PELAGOS-*.mp4
+/PELAGOS-*.jpg
+/PELAGOS-*.png
+/PELAGOS-*.webm
+/PELAGOS-*.html
+
+# Çevrimdışı sürüm ve kişisel teslim dosyaları
+/PELAGOS.html
+/*.zip
+/*.eml
+

@@ -1,0 +1,113 @@
+/* First light. The cover is part of the HTML so it can paint before Three.js. */
+#first-light{display:none}
+.booting #first-light{
+ display:block;position:fixed;inset:0;z-index:20;overflow:hidden;
+ color:#f5fbff;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse 70% 60% at 51% -8%,#105273,transparent 81%),
+ radial-gradient(ellipse 56% 44% at 54% 45%,#07314990,transparent),linear-gradient(166deg,#021725,#000911 85%);
+ animation:safe-exit .3s ease 26s forwards
+}
+#first-light .rays{
+ position:absolute;inset:-5% -8% 0;pointer-events:none;
+ background:repeating-conic-gradient(from 133deg at 52% -31%,transparent 0deg,#44aff715 2deg,transparent 5deg 8deg,#6cfbff0f 12deg,transparent 15deg 16deg),
+ conic-gradient(from 125deg at 54% -27%,transparent 10deg,#7aeaff1c 20deg,transparent 35deg,#a0efff14 46deg,transparent 51deg,#5beaff18 63deg,transparent 83deg);
+ mask-image:linear-gradient(#000a,transparent 77%);animation:refract 5s ease-in-out infinite alternate
+}
+@keyframes refract{to{transform:translate3d(-4%,0,0) skewX(6deg)}}
+#first-light canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#first-light .signal{
+ position:absolute;left:50%;top:47%;width:min(41vw,62svh);aspect-ratio:1;
+ transform:translate(-50%,-50%);border-radius:50%;pointer-events:none
+}
+.signal:before,.signal:after{
+ content:"";position:absolute;inset:0;border:1px solid #65e4ff2e;border-radius:inherit;
+ animation:echo-ping 4.6s cubic-bezier(.15,.43,.35,.99) infinite both
+}
+.signal:before{animation-delay:-2.3s}
+@keyframes echo-ping{from{opacity:0;transform:scale(.45)}18%{opacity:.75}to{opacity:0;transform:scale(1.84)}}
+#first-light .identity{
+ position:absolute;left:50%;top:13%;transform:translate(-50%,-50%);
+ display:flex;gap:13px;align-items:center;font-size:clamp(16px,1.36vw,23px);
+ letter-spacing:.31em;font-weight:600;text-indent:.04em
+}
+.identity svg{width:2.16em;height:auto;color:#d9f7ff}
+#first-light .soundings{
+ position:absolute;left:50%;transform:translate(-50%,-50%);top:82%;
+ width:clamp(232px,21vw,344px);font-size:14px;color:#e2f2f7
+}
+.soundings .legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.soundings small{display:block;margin:0;color:#bcf3ff;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.09em}
+.soundings small span{color:#92acb8}
+.soundings b{font-weight:450}
+.soundings .line{
+ position:relative;margin-top:15px;background:#c2ecfc38;height:1px
+}
+.soundings .line:before{
+ content:"";position:absolute;left:0;right:0;height:4px;bottom:4px;
+ background:repeating-linear-gradient(90deg,#a5dcec47 0 1px,transparent 1px 4%);
+ mask-image:linear-gradient(90deg,#000,transparent 42%,#000)
+}
+.soundings .line i{
+ position:absolute;left:0;top:0;width:var(--done,7%);height:100%;background:#a0eaf7;
+ transition:width .64s cubic-bezier(.16,.78,.29,1)
+}
+.soundings .line i:after{
+ content:"";position:absolute;width:5px;height:5px;top:-2px;right:-2px;
+ border-radius:50%;background:white;box-shadow:0 0 8px #75f5ff,0 0 16px 2px #1caac4;
+ animation:beacon 1.34s ease-in-out infinite alternate
+}
+@keyframes beacon{to{transform:scale(.65);opacity:.6}}
+#first-light button{
+ position:absolute;bottom:var(--gap);right:var(--pad);font-size:14px;
+ color:#c4dae3;font-family:inherit;font-weight:400;gap:11px;transition:color .22s,transform .22s
+}
+#first-light button svg{width:22px;transition:transform .28s}
+#first-light button:hover{color:white}
+#first-light button:hover svg{transform:translateX(5px)}
+#first-light button:active{transform:scale(.96)}
+#first-light .sunburst{
+ position:absolute;inset:0;opacity:0;pointer-events:none;
+ background:radial-gradient(ellipse closest-side at 51% 47%,#fffbe4 0%,#f9cb8f66 14%,#79c9e62b 41%,transparent 100%)
+}
+@keyframes safe-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+.booting:not(.breaking) :is(.opening h1,.opening .copy p){animation-play-state:paused}
+.booting:not(.breaking) :is(header,footer){visibility:hidden}
+.breaking #first-light{pointer-events:none;animation:sea-open 1.16s cubic-bezier(.54,.04,.25,1) forwards}
+.breaking #first-light .sunburst{animation:light-break .91s ease-in-out both}
+.breaking #first-light :is(.identity,.soundings,button,.signal){opacity:0;transition:opacity .33s}
+.breaking #first-light .line i{width:100%;transition-duration:.24s}
+.breaking :is(header,footer){animation:shore-in .68s .61s both}
+@keyframes shore-in{from{opacity:0}to{opacity:1}}
+@keyframes light-break{0%{opacity:0;transform:scale(.01)}55%{opacity:.98}100%{opacity:0;transform:scale(3)}}
+@keyframes sea-open{
+ 0%,22%{opacity:1}
+ 54%{opacity:.92}
+ 100%{opacity:0}
+}
+@media(max-width:700px){
+ #first-light .signal{width:82vw}
+ #first-light canvas{height:min(100%,105vw);top:42%;transform:translateY(-42%)}
+ #first-light .rays{animation:none;inset:0;mask-image:none;background:linear-gradient(115deg,transparent 10%,#76ddff0a 14%,transparent 23%),linear-gradient(68deg,transparent 70%,#76ddff0a 79%,transparent 82%)}
+ #first-light .soundings{width:min(68vw,290px);top:76%;font-size:13px}
+ #first-light button{bottom:4svh;right:6vw}
+ #first-light .identity{top:15%}
+}
+@media(max-height:520px){
+ #first-light .identity{font-size:13px;top:10%}
+ #first-light .soundings{top:86%;width:min(228px,44vw);font-size:12px}
+ #first-light button{font-size:12px;right:3vw;bottom:2svh}
+}
+@media(prefers-reduced-motion:reduce){#first-light{display:none!important}}
+
+/* Keep the exact same horizon in view until a live frame is available. */
+@media(prefers-reduced-motion:no-preference){
+ .panorama .arrival{animation:live-water .42s ease-out}
+ .paused .panorama .arrival{animation:none!important}
+ .launching #next span{position:relative}
+ .launching #next span:after{
+  content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--mint);animation:launch-turn 1s linear infinite
+ }
+}
+@keyframes live-water{from{opacity:0}to{opacity:1}}
+@keyframes launch-turn{to{transform:rotate(360deg)}}
